@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ business_name }} | {{ category }} i {{ city }}</title>
+  <meta name="description" content="{{ business_name }} – {{ category }} i {{ city }}." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hdr"><div class="wrap"><strong>{{ business_name }}</strong> · {{ city }}</div></header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="tag">{{ category }} · {{ city }}</p>
+      <h1>{{ business_name }}</h1>
+      <p>Kontakt, öppettider och vägbeskrivning för {{ business_name }} i {{ city }}.</p>
+      <div class="btns">
+        {% if tel_href %}<a class="btn main" href="tel:{{ tel_href }}">Ring {{ phone_number }}</a>{% endif %}
+        <a class="btn alt" href="{{ maps_url }}" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      </div>
+    </section>
+    <section class="box">
+      <h2>Bildplats – Salong &amp; Behandlingar</h2>
+      <p>Lägg in riktiga foton från verksamheten här.</p>
+    </section>
+    <section class="box">
+      <h2>Öppettider &amp; Kontakt</h2>
+      <p><strong>Adress:</strong> {{ address_display }}</p>
+      <p><strong>Öppettider:</strong> {{ opening_hours if has_hours else "Ej bekräftade ännu – kontakta oss direkt." }}</p>
+      <p><strong>Telefon:</strong> {{ phone_number if has_phone else "Ej angivet" }}</p>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

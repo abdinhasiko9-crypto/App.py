@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ business_name }} – Meny | {{ city }}</title>
+  <meta name="description" content="Meny och kontakt för {{ business_name }} i {{ city }}." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hdr"><div class="wrap"><h1>{{ business_name }}</h1><p>{{ category }} · {{ city }}</p></div></header>
+  <main class="wrap">
+    <section class="box">
+      <h2>Meny (redigerbar struktur)</h2>
+      <p>Fyll i verifierade rätter och priser från {{ business_name }}.</p>
+      <p><strong>Öppettider:</strong> {{ opening_hours if has_hours else "Ej bekräftade ännu." }}</p>
+      <p><strong>Adress:</strong> {{ address_display }}</p>
+      {% if tel_href %}<p><a class="btn" href="tel:{{ tel_href }}">Ring {{ phone_number }}</a></p>{% endif %}
+    </section>
+    <section class="box center">
+      <h2>QR-kod</h2>
+      <img src="qr/menu-qr.png" alt="QR-kod för {{ business_name }}" width="160" height="160" />
+      <p><a href="qr/print-qr.html">Utskriftsvänlig QR-skylt</a></p>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
