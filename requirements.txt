@@ -1,0 +1,4 @@
+beautifulsoup4
+httpx
+jinja2
+qrcode[pil]
